@@ -1,23 +1,44 @@
-import torch 
-import torch.nn as nn 
-from functions import initial_condition
 
+import torch
+import torch.nn as nn
+from functions import initial_condition
 
 
 
 #Neural Network
 
 class NeuralNetwork(nn.Module):
-    def __init__(self):
+    def __init__(self,nodes=32,layers=2,activation="tanh"):
         super().__init__()
 
         #Hidden layers
-        self.network = nn.Sequential(nn.Linear(2,32),nn.Tanh(),nn.Linear(32,32),nn.Tanh(),nn.Linear(32,1))
+        network = []
+        n_inputs = 2
+
+        for i in range(layers):
+            network.append(nn.Linear(n_inputs,nodes))
+
+            if activation=="tanh":
+                network.append(nn.Tanh())
+            elif activation=="sigmoid":
+                network.append(nn.Sigmoid())
+            elif activation=="relu":
+                network.append(nn.ReLU())
+            elif activation=="softplus":
+                network.append(nn.Softplus())
+            else:
+                raise ValueError("Unknown activation")
+
+            n_inputs = nodes
+
+        network.append(nn.Linear(n_inputs,1))
+        self.network = nn.Sequential(*network)
 
     #Feed forward
     def forward(self,x,t):
         data = torch.cat([x,t],dim=1)
         return self.network(data)
+
 
 #Hard-coded Initial and Boundary Conditions
 
@@ -59,7 +80,7 @@ def pde_residual(model,x,t,method="hard"):
 
 #Cost Function
 
-def cost_function(model,x,t,x_initial,t_boundary,method="hard"):
+def cost_function(model,x,t,x_initial,t_boundary,method="hard",w_initial=1.0,w_boundary=1.0):
 
     #PDE Loss
     residual = pde_residual(model,x,t,method)
@@ -83,6 +104,6 @@ def cost_function(model,x,t,x_initial,t_boundary,method="hard"):
     loss_boundary = torch.mean(u_left**2+u_right**2)
 
     #Total Loss
-    loss = loss_pde+loss_initial+loss_boundary
+    loss = loss_pde+w_initial*loss_initial+w_boundary*loss_boundary
 
     return loss

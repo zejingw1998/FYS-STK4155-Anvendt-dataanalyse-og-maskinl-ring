@@ -1,7 +1,11 @@
+import os
 import torch
 import matplotlib.pyplot as plt
-import functions 
+import functions
 from functions import finite_difference,analytical_solution,MSE,MaxError
+
+
+os.makedirs("Figures",exist_ok=True)
 
 
 #we consider that x in [0,1], L = 1 
@@ -9,6 +13,7 @@ from functions import finite_difference,analytical_solution,MSE,MaxError
 #delta x = 1/10 and 1/100
 
 #Consider the value for nx
+
 
 nx_values_B = [10,100]
 
@@ -21,7 +26,7 @@ for t in t_values_B:
 
     u_exact = analytical_solution(x_exact,t)
     plt.figure()
-    plt.plot(x_exact,u_exact,label="Analytical Solution for Heat equation",color="black",linestyle="--")
+    plt.plot(x_exact,u_exact,label="Analytical Solution for Heat equation",color="black",linestyle="--",zorder=3)
     #Finite Difference Solution
 
     for nx in nx_values_B:
@@ -41,6 +46,8 @@ for t in t_values_B:
     plt.title(f"Finite Difference vs Analytical Solution, t={t}")
     plt.legend()
     plt.grid(True)
+    plt.tight_layout()
+    plt.savefig(f"Figures/Finite_Difference_vs_Analytical_Solution_t{t}_B.png",dpi=150)
     plt.show()
     
     
@@ -61,7 +68,9 @@ for t in t_values_B:
     plt.title(f"Absolute Error, t={t}")
     plt.legend()
     plt.grid(True)
-    plt.show()   
+    plt.tight_layout()
+    plt.savefig(f"Figures/Absolute_Error_t{t}_B.png",dpi=150)
+    plt.show()
 
 
     
@@ -94,6 +103,8 @@ plt.ylabel("Maximum Error")
 plt.title("Maximum Error vs dx")
 plt.legend()
 plt.grid(True)
+plt.tight_layout()
+plt.savefig("Figures/Maximum_Error_vs_dx_B.png",dpi=150)
 plt.show()
 
 
