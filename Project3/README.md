@@ -60,7 +60,6 @@ Each script saves its figures in `Code/Figures` and also shows them with Matplot
 | --- | --- | --- |
 | `functions.py` | Initial condition, analytical solution, explicit finite difference scheme, MSE and maximum error | Used by the other scripts |
 | `neuralnetwork.py` | Network class, trial solution, PDE residual with automatic differentiation, cost functions for the hard-coded network and the PINN | Used by the other scripts |
-| `tests.py` | Finite difference error against the exact discrete solution, trial solution at the boundaries, residual of the exact solution, initial cost for a zero network | Table 1 and the prediction column of Table 2 |
 | `part_b.py` | Finite difference solutions for Δx = 1/10 and 1/100 at t = 0.1 and 0.5, absolute error and convergence | Figures 1–3, Table 2 |
 | `part_c.py` | Trains the hard-coded network and the PINN with seeds 2026–2028 and compares them with the finite difference scheme and the analytical solution | Figures 4–8, Table 3 |
 | `part_d.py` | Scans over layers and nodes, activation functions, collocation points, PINN loss weights, optimizers and learning rates, and computing time | Figures 9–14, Table 4 (appendix), finite difference L2 errors in Table 3 |
