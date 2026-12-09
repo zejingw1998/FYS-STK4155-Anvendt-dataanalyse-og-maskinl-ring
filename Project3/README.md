@@ -72,6 +72,4 @@ Each script saves its figures in `Code/Figures` and also shows them with Matplot
 
 All network results use the seeds 2026, 2027 and 2028, and all hyperparameters are listed in the report. Training times and the last digits of the errors can differ between machines and software versions.
 
-## Use of LLMs
 
-See the section "Use of AI/LLM Tools" in the report. LLM-assisted functions in the code are marked with an `LLM-assisted` comment.
