@@ -49,7 +49,6 @@ Run the scripts from the `Code` folder:
 
 ```bash
 cd Project3/Code
-python tests.py
 python part_b.py
 python part_c.py
 python part_d.py
